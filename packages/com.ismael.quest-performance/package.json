@@ -1,0 +1,7 @@
+{
+  "name": "com.ismael.quest-performance",
+  "displayName": "Quest Performance HUD",
+  "version": "1.0.0",
+  "unity": "6000.7",
+  "description": "On-device frame pacing and GPU budget for explicitly marked Quest test builds."
+}

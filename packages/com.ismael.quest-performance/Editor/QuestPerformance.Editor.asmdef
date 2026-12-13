@@ -1,0 +1,4 @@
+{
+  "name": "QuestPerformance.Editor",
+  "includePlatforms": ["Editor"]
+}

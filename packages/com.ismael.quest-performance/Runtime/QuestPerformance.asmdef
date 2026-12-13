@@ -1,0 +1,6 @@
+{
+  "name": "QuestPerformance",
+  "rootNamespace": "QuestPerformance",
+  "references": ["Oculus.VR", "UnityEngine.UI"],
+  "includePlatforms": ["Editor", "Android"]
+}
