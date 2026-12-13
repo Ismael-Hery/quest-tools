@@ -1,0 +1,3 @@
+interface:
+  display_name: "Déploiement de test sur Quest"
+  short_description: "Vérifier et installer un APK de test sur Meta Quest"
