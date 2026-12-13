@@ -6,6 +6,7 @@ Travailler depuis la racine de Historic VR. Lire `AGENTS.md`, `docs/developpemen
 
 | Scène | Titre Android attendu | Paquet |
 |---|---|---|
+| MazarinFaceTrial | Mazarin A+ | `com.historicvr.mazarinaplus` |
 | DevelopmentTest | Historic VR | `com.historicvr.development` |
 | VincennesRoom | Chambre de Vincennes | `com.historicvr.vincennesroom` |
 | LouisXIVMountedPassthrough | Louis XIV à cheval – Réalité mixte | `com.historicvr.louisxivmountedmr` |
@@ -15,6 +16,7 @@ Travailler depuis la racine de Historic VR. Lire `AGENTS.md`, `docs/developpemen
 
 ## Choisir la construction
 
+- **Mazarin A+** utilise `tools/face_dna/stage_quest.py` et `BuildFaceTrial` dans une copie isolée, en Development. Lire `docs/mazarin-aplus-quest.md` et copier les données avant `Prepare`, qui réécrit les aperçus sous `portrait/`. Vérifier Touch et Touch Plus.
 - **DevelopmentTest** utilise le profil Meta Quest Development et sa propre liste de scènes. L’APK 6000.7.0f1 est Release, celui de 6000.6.11f1 était débogable. Voir `docs/avancement.md` et le profil dans `Unity/Assets/Settings/Build Profiles/`. Laisser l’utilisateur démarrer le son de la Timeline. Si le journal annonce deux rigs, compter les rigs, caméras et écouteurs réellement actifs.
 - **Vincennes** utilise `tools/build_vincennes_room_apk.cs`. Voir `docs/mazarin-chambre-volumes.md` et `Unity/Assets/VincennesRoom/VincennesLocomotion.cs`. Après mise à jour, vérifier le déplacement relatif au regard, les collisions et la rotation continue au stick droit, puis l’arrêt au neutre.
 - **Solo et escorte** partagent `tools/build_mounted_passthrough_apk.cs`. Par défaut, le script construit le solo. Pour l’escorte, exécuter `UnityEditor.SessionState.SetBool("HistoricVR.BuildMountedEscort", true);` via Unity CLI juste avant le script dans la même session. Le script consomme le choix dès sa lecture, même si la suite échoue. Pour une nouvelle tentative, réarmer cette option. Vérifier le paquet renvoyé. Contrôler le passthrough du manifeste final, l’alpha préservé et les profils. Le constructeur peut aussi modifier durablement la configuration OVR et le manifeste. Voir `docs/fontainebleau-escorte.md` et `docs/louis-xiv-a-cheval-20s.md`.

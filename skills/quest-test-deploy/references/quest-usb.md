@@ -60,6 +60,8 @@ Vérifier après installation, y compris si le retour du transfert est incertain
 
 ## Vérification en exécution
 
+Pour un essai de performances en usage autonome, passer au [protocole sur batterie](quest-wifi.md) après vérification de l’APK installé.
+
 Si l’utilisateur a déjà lancé l’essai, observer la session en cours. Si un démarrage silencieux est prévu et autorisé, vérifier les options avec `app launch --help`. La version locale attend le premier plan par défaut. L’ancien exemple avec `--wait-for-idle` ne figure plus dans cette aide. Réserver `--cold-start` aux tests qui demandent un arrêt préalable.
 
 ```bash

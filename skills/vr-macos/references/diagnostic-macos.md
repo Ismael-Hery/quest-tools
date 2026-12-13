@@ -1,0 +1,1 @@
+../../../docs/diagnostic-macos.md

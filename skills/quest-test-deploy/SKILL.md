@@ -1,20 +1,28 @@
 ---
 name: quest-test-deploy
-description: Préparer, contrôler, installer ou mettre à jour un APK Unity de test sur un casque Meta Quest physique. Intégrer et vérifier le HUD commun de performance Quest (FPS, GPU, pics). Utiliser aussi pour diagnostiquer un déploiement USB ou ADB, un mauvais libellé, une version incertaine ou des commandes Touch inactives sur Quest. Hors publication Store et essais uniquement dans le simulateur.
+description: Préparer, contrôler, installer ou mettre à jour un APK Unity de test sur Meta Quest physique. Utiliser les abaques Quest 3 pour estimer les budgets de triangles et interpréter les temps GPU. Mesurer les performances sur batterie via ADB en Wi-Fi, comparer avec le secteur et vérifier le HUD commun (FPS, GPU, pics). Diagnostiquer les connexions USB ou Wi-Fi, un mauvais libellé, une version incertaine ou des commandes Touch inactives. Hors publication Store et essais uniquement dans le simulateur.
 ---
 
-# Déployer un essai sur Quest
+# Déployer et mesurer un essai sur Quest
+
+Pour estimer ou réviser le budget d’une scène, consulter les [abaques Quest 3](references/abaques-quest-3.md). Distinguer les triangles source, l’estimation stéréo et le compteur Unity mesuré sur casque. Les paliers proposés restent à valider dans chaque projet.
 
 Respecter la portée de la demande. Pour un contrôle local, s’arrêter à l’APK. Pour une installation, vérifier aussi ce qui est présent sur le casque. Un lancement peut interrompre l’expérience en cours ou produire du son. Appliquer les consignes du projet avant de lancer, capturer ou simuler des entrées.
+
+Pour mesurer les performances en usage autonome ou dépanner ADB Wi-Fi, suivre la [fiche de mesure sur batterie](references/quest-wifi.md) avant le relevé. Si l’APK demandé est déjà installé et vérifié, passer directement au test. Garder les relevés sur secteur séparés et rétablir l’état initial du débogage à la fin.
 
 ## Identifier l’essai
 
 1. Partir de la racine du projet demandé, lire ses consignes et identifier la scène, le titre dans **Bibliothèque → Sources inconnues**, le paquet Android, le mode de compilation et les interactions à vérifier. Déduire ces attentes du projet avant de lire l’APK. Si plusieurs variantes restent plausibles, clarifier la cible avant tout remplacement.
 2. Lire uniquement la fiche pertinente pour les commandes, les incidents observés et les exceptions locales.
    - [Diving VR](references/diving-vr.md) pour le tombant, les six ou sept baleines.
-   - [Historic VR](references/historic-vr.md) pour Vincennes, Louis XIV, Fontainebleau, Saint-Malo et DevelopmentTest.
+   - [Historic VR](references/historic-vr.md) pour Mazarin A+, Vincennes, Louis XIV, Fontainebleau, Saint-Malo et DevelopmentTest.
    - Ailleurs, consulter le constructeur Android et les scripts de vérification du projet. Les chemins relatifs des fiches désignent le projet actif. Résoudre les ressources du skill depuis le dossier contenant ce fichier.
 3. Vérifier la version dans `Unity/ProjectSettings/ProjectVersion.txt`, les paquets et l’aide de la CLI installée. Pour intervenir dans l’éditeur, suivre `unity:using-unity` puis `unity-cli`. Pour le casque, utiliser `metavr-cli` et les [commandes Meta](https://developers.meta.com/vr/essentials/metavr-devices-and-apps/) ou les fonctions équivalentes du MCP.
+
+## Préparer la compilation
+
+Pour une reconstruction sur Mac, appliquer `vr-unity-mac` et les [contrôles APK et casque](references/unity-build.md). Depuis la racine du jeu, vérifier `python3 ../quest-tools/tools/quest_hud.py check Unity` avant compilation. Valider le fichier final avec le vérificateur local et `--app SCÈNE`, puis `python3 ../quest-tools/tools/quest_hud.py apk FICHIER.apk --expect test --provenance`. Conserver le relevé `.apk.quest-tools.json` avec l’APK.
 
 ## Contrôler le fichier avant transfert
 
